@@ -1,0 +1,12 @@
+# IMPORT EXERCISE. Rename to imported.tf only AFTER you have created an EC2 instance by hand in the console.
+#
+# Workflow:  1) write this block   2) terraform import aws_instance.imported <instance-id>
+#            3) terraform plan, then edit this block until the plan says "No changes"
+#
+# Start with the bare minimum. The plan after import will show what differs from the real instance.
+# Never apply a plan that wants to REPLACE (-/+) an imported instance: fix the config instead.
+resource "aws_instance" "imported" {
+  ami           = "<ami-id of the console instance>"
+  instance_type = "t3.micro"
+  # tags, subnet_id, security groups, ... : add whatever the plan reports as different
+}

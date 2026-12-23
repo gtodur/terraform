@@ -1,0 +1,5 @@
+apiVersion: v2
+name: hello
+description: Tiny demo workload for the Terraform/Helm boundary (a stand-in for order-service)
+version: 0.1.0
+appVersion: "stable"

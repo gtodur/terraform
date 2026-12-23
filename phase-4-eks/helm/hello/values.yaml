@@ -1,0 +1,15 @@
+# Everything the CHART needs to know. Workload-level knobs live here (Helm's layer).
+replicaCount: 2
+
+image:
+  repository: public.ecr.aws/nginx/nginx
+  tag: stable
+
+serviceAccount:
+  name: order-service
+  # Comes FROM Terraform (output order_service_role_arn). Empty = no IRSA annotation.
+  roleArn: ""
+
+db:
+  # Comes FROM Terraform (output db_endpoint). Handed to the app as an env var.
+  host: ""

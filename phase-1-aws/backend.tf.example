@@ -1,0 +1,13 @@
+# REMOTE BACKEND: store state in S3 instead of a local file.
+# To enable: rename this file to backend.tf, then run `terraform init -backend-config=backend.hcl -migrate-state`.
+#
+# Backend blocks can NOT use variables, and bucket names are account-specific, so this is a
+# "partial configuration": fixed settings here, bucket/profile supplied at init time from backend.hcl.
+terraform {
+  backend "s3" {
+    key          = "phase-1-aws/terraform.tfstate" # path of the state object inside the bucket
+    region       = "eu-west-2"
+    encrypt      = true # server-side encrypt the state object
+    use_lockfile = true # native S3 locking (Terraform 1.10+): writes <key>.tflock, no DynamoDB needed
+  }
+}
